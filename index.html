@@ -18,7 +18,9 @@
   --green: #48c78e;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -46,7 +48,10 @@ header h1 {
   margin-bottom: 8px;
 }
 
-header p { color: var(--muted); margin: 0; }
+header p {
+  color: var(--muted);
+  margin: 0;
+}
 
 .section {
   background: var(--panel);
@@ -101,6 +106,11 @@ input:focus, select:focus {
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 14px;
+  transition: border-color 0.2s;
+}
+
+.buff:has(input:checked) {
+  border-color: var(--gold);
 }
 
 .buff label {
@@ -121,6 +131,12 @@ input:focus, select:focus {
   display: block;
   color: var(--muted);
   margin: 8px 0 0 24px;
+  line-height: 1.5;
+}
+
+.tier-select {
+  max-width: 250px;
+  margin-bottom: 20px;
 }
 
 .troops {
@@ -139,10 +155,6 @@ input:focus, select:focus {
 .troop-card h3 {
   margin: 0 0 15px;
   font-size: 16px;
-}
-
-.troop-input {
-  margin-bottom: 13px;
 }
 
 .troop-input label {
@@ -176,19 +188,27 @@ input:focus, select:focus {
   overflow-wrap: anywhere;
 }
 
-.result.green strong { color: var(--green); }
+.result.green strong {
+  color: var(--green);
+}
 
 .details {
   margin-top: 15px;
   background: var(--bg);
   border-radius: 8px;
   padding: 15px;
-  line-height: 1.8;
+  line-height: 1.9;
   font-size: 14px;
   color: var(--muted);
 }
 
-.details strong { color: var(--text); }
+.details strong {
+  color: var(--text);
+}
+
+.details .highlight {
+  color: var(--gold);
+}
 
 .reset {
   width: 100%;
@@ -200,6 +220,7 @@ input:focus, select:focus {
   font-weight: bold;
   cursor: pointer;
   margin-top: 16px;
+  transition: 0.2s;
 }
 
 .reset:hover {
@@ -215,15 +236,33 @@ footer {
 }
 
 @media(max-width: 700px) {
-  .troops, .buff-list { grid-template-columns: 1fr; }
-  .settings { grid-template-columns: 1fr; }
-  .results { grid-template-columns: 1fr; }
-  header h1 { font-size: 25px; }
+  .troops, .buff-list {
+    grid-template-columns: 1fr;
+  }
+
+  .settings {
+    grid-template-columns: 1fr;
+  }
+
+  .results {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+}
+
+@media(max-width: 380px) {
+  .results {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
@@ -231,10 +270,13 @@ footer {
   <p>Troop Training & KVK Points Calculator</p>
 </header>
 
+<!-- TRAINING CONFIGURATION -->
 <section class="section">
+
   <h2>⚙ Training Configuration</h2>
 
   <div class="settings">
+
     <div>
       <label for="speed">Training Speed Bonus (%)</label>
       <input type="number" id="speed" min="0" value="0">
@@ -242,35 +284,31 @@ footer {
 
     <div>
       <label for="capacity">Base Training Capacity</label>
-      <input type="number" id="capacity" min="1" value="0">
+      <input type="number" id="capacity" min="0" value="0">
     </div>
+
   </div>
+
 </section>
 
+<!-- BUFFS -->
 <section class="section">
-  <h2>🔥 Select Training Buff</h2>
+
+  <h2>🔥 Available Buffs</h2>
 
   <div class="buff-list">
 
     <div class="buff">
       <label>
-        <input type="radio" name="buff" value="none" checked>
-        No Buff
-      </label>
-      <small>+0% Speed / +0 Capacity</small>
-    </div>
-
-    <div class="buff">
-      <label>
-        <input type="radio" name="buff" value="enhancement">
+        <input type="checkbox" id="enhancement">
         Capacity Enhancement
       </label>
-      <small>+200% Speed / +200% Capacity</small>
+      <small>+200% Speed<br>+200% Training Capacity</small>
     </div>
 
     <div class="buff">
       <label>
-        <input type="radio" name="buff" value="kvk">
+        <input type="checkbox" id="kvk">
         KVK Bonus
       </label>
       <small>+25% Training Speed</small>
@@ -278,63 +316,69 @@ footer {
 
     <div class="buff">
       <label>
-        <input type="radio" name="buff" value="noble">
+        <input type="checkbox" id="noble">
         Noble Advisor
       </label>
-      <small>+50% Speed / +200 Capacity</small>
+      <small>+50% Training Speed<br>+200 Additional Capacity</small>
     </div>
 
   </div>
+
 </section>
 
+<!-- TROOP TRAINING -->
 <section class="section">
-  <h2>🛡 Troop Training Quantities</h2>
+
+  <h2>🛡 Troop Training</h2>
+
+  <div class="tier-select">
+    <label for="tier">Select Troop Tier</label>
+    <select id="tier">
+      <option value="9">Tier 9</option>
+      <option value="10">Tier 10</option>
+    </select>
+  </div>
 
   <div class="troops">
 
     <div class="troop-card">
       <h3>⚔ Infantry</h3>
+
       <div class="troop-input">
-        <label for="inf9">Tier 9 Quantity</label>
-        <input type="number" id="inf9" min="0" value="0">
-      </div>
-      <div class="troop-input">
-        <label for="inf10">Tier 10 Quantity</label>
-        <input type="number" id="inf10" min="0" value="0">
+        <label for="infantry">Number of Infantry</label>
+        <input type="number" id="infantry" min="0" value="0">
       </div>
     </div>
 
     <div class="troop-card">
       <h3>🐎 Cavalry</h3>
+
       <div class="troop-input">
-        <label for="cav9">Tier 9 Quantity</label>
-        <input type="number" id="cav9" min="0" value="0">
-      </div>
-      <div class="troop-input">
-        <label for="cav10">Tier 10 Quantity</label>
-        <input type="number" id="cav10" min="0" value="0">
+        <label for="cavalry">Number of Cavalry</label>
+        <input type="number" id="cavalry" min="0" value="0">
       </div>
     </div>
 
     <div class="troop-card">
       <h3>🏹 Archers</h3>
+
       <div class="troop-input">
-        <label for="arch9">Tier 9 Quantity</label>
-        <input type="number" id="arch9" min="0" value="0">
-      </div>
-      <div class="troop-input">
-        <label for="arch10">Tier 10 Quantity</label>
-        <input type="number" id="arch10" min="0" value="0">
+        <label for="archers">Number of Archers</label>
+        <input type="number" id="archers" min="0" value="0">
       </div>
     </div>
 
   </div>
+
 </section>
 
+<!-- RESULTS -->
 <section class="section">
+
   <h2>📊 Training Results</h2>
 
   <div class="results">
+
     <div class="result">
       <span>Total Troops</span>
       <strong id="totalTroops">0</strong>
@@ -364,13 +408,17 @@ footer {
       <span>Training Batches</span>
       <strong id="batches">0</strong>
     </div>
+
   </div>
 
   <div class="details" id="details">
     Enter your training information to see the breakdown.
   </div>
 
-  <button class="reset" onclick="resetCalculator()">RESET CALCULATOR</button>
+  <button class="reset" onclick="resetCalculator()">
+    RESET CALCULATOR
+  </button>
+
 </section>
 
 <footer>
@@ -380,24 +428,35 @@ footer {
 </div>
 
 <script>
-const troopFields = [
-  {id:"inf9", tier:9, type:"Infantry", time:131, points:45},
-  {id:"inf10", tier:10, type:"Infantry", time:152, points:60},
-  {id:"cav9", tier:9, type:"Cavalry", time:131, points:45},
-  {id:"cav10", tier:10, type:"Cavalry", time:152, points:60},
-  {id:"arch9", tier:9, type:"Archers", time:131, points:45},
-  {id:"arch10", tier:10, type:"Archers", time:152, points:60}
-];
 
+// BASE TROOP DATA
+const troopData = {
+  9: {
+    time: 131,
+    points: 45
+  },
+  10: {
+    time: 152,
+    points: 60
+  }
+};
+
+// GET INPUT VALUE
 function getNumber(id) {
-  return Math.max(0, Number(document.getElementById(id).value) || 0);
+  return Math.max(
+    0,
+    Number(document.getElementById(id).value) || 0
+  );
 }
 
-function formatNumber(n) {
-  return Math.round(n).toLocaleString();
+// NUMBER FORMATTING
+function formatNumber(number) {
+  return Math.round(number).toLocaleString();
 }
 
+// TIME FORMATTING
 function formatTime(seconds) {
+
   seconds = Math.round(seconds);
 
   const days = Math.floor(seconds / 86400);
@@ -408,77 +467,104 @@ function formatTime(seconds) {
   return `${days}d ${hours}h ${minutes}m ${secs}s`;
 }
 
+// MAIN CALCULATION
 function calculate() {
 
+  // BASE SETTINGS
   const baseSpeed = getNumber("speed");
   const baseCapacity = getNumber("capacity");
 
-  const buff = document.querySelector(
-    'input[name="buff"]:checked'
-  ).value;
+  // SELECTED TIER
+  const selectedTier = getNumber("tier");
+  const tierInfo = troopData[selectedTier];
 
+  // BUFF SELECTIONS
+  const enhancement =
+    document.getElementById("enhancement").checked;
+
+  const kvk =
+    document.getElementById("kvk").checked;
+
+  const noble =
+    document.getElementById("noble").checked;
+
+  // ADD ALL SPEED BUFFS
   let bonusSpeed = 0;
-  let extraCapacity = 0;
-  let capacityMultiplier = 1;
 
-  if (buff === "enhancement") {
-    bonusSpeed = 200;
-    capacityMultiplier = 3;
-  }
-
-  if (buff === "kvk") {
-    bonusSpeed = 25;
-  }
-
-  if (buff === "noble") {
-    bonusSpeed = 50;
-    extraCapacity = 200;
-  }
+  if (enhancement) bonusSpeed += 200;
+  if (kvk) bonusSpeed += 25;
+  if (noble) bonusSpeed += 50;
 
   const effectiveSpeed = baseSpeed + bonusSpeed;
-  const speedMultiplier = 1 + effectiveSpeed / 100;
+
+  const speedMultiplier =
+    1 + effectiveSpeed / 100;
+
+  // CALCULATE CAPACITY
+  let capacityMultiplier = 1;
+  let extraCapacity = 0;
+
+  if (enhancement) capacityMultiplier += 2;
+  if (noble) extraCapacity += 200;
 
   const finalCapacity =
-    Math.floor(baseCapacity * capacityMultiplier) + extraCapacity;
+    Math.floor(baseCapacity * capacityMultiplier) +
+    extraCapacity;
 
-  let totalTroops = 0;
-  let totalPoints = 0;
-  let totalSeconds = 0;
-  let totalBatches = 0;
+  // TROOP QUANTITIES
+  const infantry = getNumber("infantry");
+  const cavalry = getNumber("cavalry");
+  const archers = getNumber("archers");
 
-  let breakdown = "";
+  const totalTroops =
+    infantry + cavalry + archers;
 
-  troopFields.forEach(troop => {
+  // KVK POINTS
+  const totalPoints =
+    totalTroops * tierInfo.points;
 
-    const count = getNumber(troop.id);
+  // SHARED TRAINING TIME
+  // Troop types train simultaneously.
+  // The largest quantity determines duration.
 
-    if (count === 0) return;
+  const largestQuantity = Math.max(
+    infantry,
+    cavalry,
+    archers
+  );
 
-    const points = count * troop.points;
-    const seconds = (count * troop.time) / speedMultiplier;
+  const baseTrainingTime =
+    largestQuantity * tierInfo.time;
 
-    totalTroops += count;
-    totalPoints += points;
-    totalSeconds += seconds;
+  const totalSeconds =
+    baseTrainingTime / speedMultiplier;
 
-    let batches = 0;
+  // TRAINING BATCHES
+  // Calculate the batches required by each troop type.
+  // They are trained simultaneously.
 
-    if (finalCapacity > 0) {
-      batches = Math.ceil(count / finalCapacity);
-      totalBatches += batches;
-    }
+  let batches = 0;
 
-    breakdown += `
-      <div>
-        <strong>${troop.type} T${troop.tier}:</strong>
-        ${formatNumber(count)} troops ·
-        ${formatNumber(points)} KVK points ·
-        ${formatTime(seconds)} training time ·
-        ${batches} batches
-      </div>
-    `;
-  });
+  if (finalCapacity > 0) {
 
+    const infantryBatches =
+      Math.ceil(infantry / finalCapacity);
+
+    const cavalryBatches =
+      Math.ceil(cavalry / finalCapacity);
+
+    const archerBatches =
+      Math.ceil(archers / finalCapacity);
+
+    batches = Math.max(
+      infantryBatches,
+      cavalryBatches,
+      archerBatches
+    );
+
+  }
+
+  // UPDATE MAIN RESULTS
   document.getElementById("totalTroops").textContent =
     formatNumber(totalTroops);
 
@@ -495,32 +581,99 @@ function calculate() {
     formatNumber(finalCapacity);
 
   document.getElementById("batches").textContent =
-    formatNumber(totalBatches);
+    formatNumber(batches);
 
-  document.getElementById("details").innerHTML =
-    breakdown || "Enter troop quantities to see the breakdown.";
+  // BUFF BREAKDOWN
+  let activeBuffs = [];
+
+  if (enhancement) activeBuffs.push("Capacity Enhancement");
+  if (kvk) activeBuffs.push("KVK Bonus");
+  if (noble) activeBuffs.push("Noble Advisor");
+
+  const buffText = activeBuffs.length
+    ? activeBuffs.join(" + ")
+    : "No buffs selected";
+
+  // DETAILED RESULTS
+  let details = `
+    <div><strong>Selected Tier:</strong> T${selectedTier}</div>
+
+    <div><strong>Active Buffs:</strong> ${buffText}</div>
+
+    <div><strong>Base Training Speed:</strong>
+    ${formatNumber(baseSpeed)}%</div>
+
+    <div><strong>Additional Speed:</strong>
+    +${formatNumber(bonusSpeed)}%</div>
+
+    <div><strong>Final Training Speed:</strong>
+    <span class="highlight">${formatNumber(effectiveSpeed)}%</span></div>
+
+    <hr style="border-color:#293548">
+
+    <div><strong>Infantry:</strong>
+    ${formatNumber(infantry)} troops ·
+    ${formatNumber(infantry * tierInfo.points)} points</div>
+
+    <div><strong>Cavalry:</strong>
+    ${formatNumber(cavalry)} troops ·
+    ${formatNumber(cavalry * tierInfo.points)} points</div>
+
+    <div><strong>Archers:</strong>
+    ${formatNumber(archers)} troops ·
+    ${formatNumber(archers * tierInfo.points)} points</div>
+
+    <hr style="border-color:#293548">
+
+    <div><strong>Largest Troop Quantity:</strong>
+    ${formatNumber(largestQuantity)}</div>
+
+    <div><strong>Base Training Time:</strong>
+    ${formatTime(baseTrainingTime)}</div>
+
+    <div><strong>Actual Training Time:</strong>
+    <span class="highlight">${formatTime(totalSeconds)}</span></div>
+  `;
 
   if (totalTroops > 0 && finalCapacity <= 0) {
-    document.getElementById("details").innerHTML +=
-      "<div style='color:#e8b84c'>Enter a valid base training capacity to calculate batches.</div>";
+
+    details += `
+      <div style="color:#e8b84c">
+        Enter a valid training capacity to calculate batches.
+      </div>
+    `;
+
   }
+
+  document.getElementById("details").innerHTML = details;
+
 }
 
+// RESET
 function resetCalculator() {
-  document.querySelectorAll("input[type=number]").forEach(input => {
+
+  document.querySelectorAll('input[type="number"]').forEach(input => {
     input.value = 0;
   });
 
-  document.querySelector('input[value="none"]').checked = true;
+  document.querySelectorAll('input[type="checkbox"]').forEach(input => {
+    input.checked = false;
+  });
+
+  document.getElementById("tier").value = "9";
+
   calculate();
 }
 
-document.querySelectorAll("input").forEach(input => {
+// AUTOMATIC LIVE UPDATES
+document.querySelectorAll("input, select").forEach(input => {
   input.addEventListener("input", calculate);
   input.addEventListener("change", calculate);
 });
 
+// INITIAL CALCULATION
 calculate();
+
 </script>
 
 </body>
