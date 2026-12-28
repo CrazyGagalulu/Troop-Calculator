@@ -18,9 +18,7 @@
   --green: #48c78e;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -270,13 +268,10 @@ footer {
   <p>Troop Training & KVK Points Calculator</p>
 </header>
 
-<!-- TRAINING CONFIGURATION -->
 <section class="section">
-
   <h2>⚙ Training Configuration</h2>
 
   <div class="settings">
-
     <div>
       <label for="speed">Training Speed Bonus (%)</label>
       <input type="number" id="speed" min="0" value="0">
@@ -286,24 +281,19 @@ footer {
       <label for="capacity">Base Training Capacity</label>
       <input type="number" id="capacity" min="0" value="0">
     </div>
-
   </div>
-
 </section>
 
-<!-- BUFFS -->
 <section class="section">
-
   <h2>🔥 Available Buffs</h2>
 
   <div class="buff-list">
-
     <div class="buff">
       <label>
         <input type="checkbox" id="enhancement">
         Capacity Enhancement
       </label>
-      <small>+200% Speed<br>+200% Training Capacity</small>
+      <small>+200% Training Capacity</small>
     </div>
 
     <div class="buff">
@@ -321,14 +311,10 @@ footer {
       </label>
       <small>+50% Training Speed<br>+200 Additional Capacity</small>
     </div>
-
   </div>
-
 </section>
 
-<!-- TROOP TRAINING -->
 <section class="section">
-
   <h2>🛡 Troop Training</h2>
 
   <div class="tier-select">
@@ -340,10 +326,8 @@ footer {
   </div>
 
   <div class="troops">
-
     <div class="troop-card">
       <h3>⚔ Infantry</h3>
-
       <div class="troop-input">
         <label for="infantry">Number of Infantry</label>
         <input type="number" id="infantry" min="0" value="0">
@@ -352,7 +336,6 @@ footer {
 
     <div class="troop-card">
       <h3>🐎 Cavalry</h3>
-
       <div class="troop-input">
         <label for="cavalry">Number of Cavalry</label>
         <input type="number" id="cavalry" min="0" value="0">
@@ -361,24 +344,18 @@ footer {
 
     <div class="troop-card">
       <h3>🏹 Archers</h3>
-
       <div class="troop-input">
         <label for="archers">Number of Archers</label>
         <input type="number" id="archers" min="0" value="0">
       </div>
     </div>
-
   </div>
-
 </section>
 
-<!-- RESULTS -->
 <section class="section">
-
   <h2>📊 Training Results</h2>
 
   <div class="results">
-
     <div class="result">
       <span>Total Troops</span>
       <strong id="totalTroops">0</strong>
@@ -408,7 +385,6 @@ footer {
       <span>Training Batches</span>
       <strong id="batches">0</strong>
     </div>
-
   </div>
 
   <div class="details" id="details">
@@ -418,7 +394,6 @@ footer {
   <button class="reset" onclick="resetCalculator()">
     RESET CALCULATOR
   </button>
-
 </section>
 
 <footer>
@@ -456,7 +431,6 @@ function formatNumber(number) {
 
 // TIME FORMATTING
 function formatTime(seconds) {
-
   seconds = Math.round(seconds);
 
   const days = Math.floor(seconds / 86400);
@@ -470,15 +444,12 @@ function formatTime(seconds) {
 // MAIN CALCULATION
 function calculate() {
 
-  // BASE SETTINGS
   const baseSpeed = getNumber("speed");
   const baseCapacity = getNumber("capacity");
 
-  // SELECTED TIER
   const selectedTier = getNumber("tier");
   const tierInfo = troopData[selectedTier];
 
-  // BUFF SELECTIONS
   const enhancement =
     document.getElementById("enhancement").checked;
 
@@ -488,19 +459,16 @@ function calculate() {
   const noble =
     document.getElementById("noble").checked;
 
-  // ADD ALL SPEED BUFFS
+  // CAPACITY ENHANCEMENT DOES NOT ADD TRAINING SPEED
   let bonusSpeed = 0;
 
-  if (enhancement) bonusSpeed += 200;
   if (kvk) bonusSpeed += 25;
   if (noble) bonusSpeed += 50;
 
   const effectiveSpeed = baseSpeed + bonusSpeed;
+  const speedMultiplier = 1 + effectiveSpeed / 100;
 
-  const speedMultiplier =
-    1 + effectiveSpeed / 100;
-
-  // CALCULATE CAPACITY
+  // CAPACITY CALCULATION
   let capacityMultiplier = 1;
   let extraCapacity = 0;
 
@@ -524,9 +492,6 @@ function calculate() {
     totalTroops * tierInfo.points;
 
   // SHARED TRAINING TIME
-  // Troop types train simultaneously.
-  // The largest quantity determines duration.
-
   const largestQuantity = Math.max(
     infantry,
     cavalry,
@@ -536,17 +501,14 @@ function calculate() {
   const baseTrainingTime =
     largestQuantity * tierInfo.time;
 
+  // CAPACITY ENHANCEMENT AFFECTS CAPACITY ONLY
   const totalSeconds =
     baseTrainingTime / speedMultiplier;
 
   // TRAINING BATCHES
-  // Calculate the batches required by each troop type.
-  // They are trained simultaneously.
-
   let batches = 0;
 
   if (finalCapacity > 0) {
-
     const infantryBatches =
       Math.ceil(infantry / finalCapacity);
 
@@ -561,10 +523,9 @@ function calculate() {
       cavalryBatches,
       archerBatches
     );
-
   }
 
-  // UPDATE MAIN RESULTS
+  // UPDATE RESULTS
   document.getElementById("totalTroops").textContent =
     formatNumber(totalTroops);
 
@@ -594,7 +555,7 @@ function calculate() {
     ? activeBuffs.join(" + ")
     : "No buffs selected";
 
-  // DETAILED RESULTS
+  // DETAILS
   let details = `
     <div><strong>Selected Tier:</strong> T${selectedTier}</div>
 
@@ -636,22 +597,39 @@ function calculate() {
   `;
 
   if (totalTroops > 0 && finalCapacity <= 0) {
-
     details += `
       <div style="color:#e8b84c">
         Enter a valid training capacity to calculate batches.
       </div>
     `;
-
   }
 
   document.getElementById("details").innerHTML = details;
+}
 
+// FINAL CAPACITY
+function getFinalCapacity() {
+  const baseCapacity = getNumber("capacity");
+  const enhancement = document.getElementById("enhancement").checked;
+  const noble = document.getElementById("noble").checked;
+
+  const capacityMultiplier = enhancement ? 3 : 1;
+  const extraCapacity = noble ? 200 : 0;
+
+  return Math.floor(baseCapacity * capacityMultiplier) + extraCapacity;
+}
+
+// AUTOMATIC TROOP QUANTITIES
+function applyCapacityToTroopFields() {
+  const capacity = getFinalCapacity();
+
+  ["infantry", "cavalry", "archers"].forEach(id => {
+    document.getElementById(id).value = capacity;
+  });
 }
 
 // RESET
 function resetCalculator() {
-
   document.querySelectorAll('input[type="number"]').forEach(input => {
     input.value = 0;
   });
@@ -662,16 +640,35 @@ function resetCalculator() {
 
   document.getElementById("tier").value = "9";
 
+  applyCapacityToTroopFields();
   calculate();
 }
 
-// AUTOMATIC LIVE UPDATES
-document.querySelectorAll("input, select").forEach(input => {
+// CAPACITY SETTINGS UPDATE TROOP QUANTITIES
+["capacity", "enhancement", "noble"].forEach(id => {
+  const input = document.getElementById(id);
+
+  input.addEventListener("input", () => {
+    applyCapacityToTroopFields();
+    calculate();
+  });
+
+  input.addEventListener("change", () => {
+    applyCapacityToTroopFields();
+    calculate();
+  });
+});
+
+// OTHER INPUTS ONLY RECALCULATE
+["speed", "kvk", "tier", "infantry", "cavalry", "archers"].forEach(id => {
+  const input = document.getElementById(id);
+
   input.addEventListener("input", calculate);
   input.addEventListener("change", calculate);
 });
 
 // INITIAL CALCULATION
+applyCapacityToTroopFields();
 calculate();
 
 </script>
