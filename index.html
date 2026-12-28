@@ -18,7 +18,9 @@
   --green: #48c78e;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -270,13 +272,11 @@ footer {
 
 <section class="section">
   <h2>⚙ Training Configuration</h2>
-
   <div class="settings">
     <div>
       <label for="speed">Training Speed Bonus (%)</label>
       <input type="number" id="speed" min="0" value="0">
     </div>
-
     <div>
       <label for="capacity">Base Training Capacity</label>
       <input type="number" id="capacity" min="0" value="0">
@@ -286,16 +286,14 @@ footer {
 
 <section class="section">
   <h2>🔥 Available Buffs</h2>
-
   <div class="buff-list">
     <div class="buff">
       <label>
         <input type="checkbox" id="enhancement">
         Capacity Enhancement
       </label>
-      <small>+200% Training Capacity</small>
+      <small>+200% Speed<br>+200% Training Capacity</small>
     </div>
-
     <div class="buff">
       <label>
         <input type="checkbox" id="kvk">
@@ -303,7 +301,6 @@ footer {
       </label>
       <small>+25% Training Speed</small>
     </div>
-
     <div class="buff">
       <label>
         <input type="checkbox" id="noble">
@@ -316,7 +313,6 @@ footer {
 
 <section class="section">
   <h2>🛡 Troop Training</h2>
-
   <div class="tier-select">
     <label for="tier">Select Troop Tier</label>
     <select id="tier">
@@ -333,7 +329,6 @@ footer {
         <input type="number" id="infantry" min="0" value="0">
       </div>
     </div>
-
     <div class="troop-card">
       <h3>🐎 Cavalry</h3>
       <div class="troop-input">
@@ -341,7 +336,6 @@ footer {
         <input type="number" id="cavalry" min="0" value="0">
       </div>
     </div>
-
     <div class="troop-card">
       <h3>🏹 Archers</h3>
       <div class="troop-input">
@@ -354,33 +348,27 @@ footer {
 
 <section class="section">
   <h2>📊 Training Results</h2>
-
   <div class="results">
     <div class="result">
       <span>Total Troops</span>
       <strong id="totalTroops">0</strong>
     </div>
-
     <div class="result">
       <span>Total KVK Points</span>
       <strong id="kvkPoints">0</strong>
     </div>
-
     <div class="result green">
       <span>Total Training Time</span>
       <strong id="totalTime">0d 0h 0m</strong>
     </div>
-
     <div class="result">
       <span>Effective Training Speed</span>
       <strong id="effectiveSpeed">0%</strong>
     </div>
-
     <div class="result">
       <span>Final Training Capacity</span>
       <strong id="finalCapacity">0</strong>
     </div>
-
     <div class="result">
       <span>Training Batches</span>
       <strong id="batches">0</strong>
@@ -404,7 +392,6 @@ footer {
 
 <script>
 
-// BASE TROOP DATA
 const troopData = {
   9: {
     time: 131,
@@ -416,7 +403,6 @@ const troopData = {
   }
 };
 
-// GET INPUT VALUE
 function getNumber(id) {
   return Math.max(
     0,
@@ -424,12 +410,10 @@ function getNumber(id) {
   );
 }
 
-// NUMBER FORMATTING
 function formatNumber(number) {
   return Math.round(number).toLocaleString();
 }
 
-// TIME FORMATTING
 function formatTime(seconds) {
   seconds = Math.round(seconds);
 
@@ -441,9 +425,7 @@ function formatTime(seconds) {
   return `${days}d ${hours}h ${minutes}m ${secs}s`;
 }
 
-// MAIN CALCULATION
 function calculate() {
-
   const baseSpeed = getNumber("speed");
   const baseCapacity = getNumber("capacity");
 
@@ -459,7 +441,7 @@ function calculate() {
   const noble =
     document.getElementById("noble").checked;
 
-  // CAPACITY ENHANCEMENT DOES NOT ADD TRAINING SPEED
+  // Capacity Enhancement does not change Bonus Overview speed.
   let bonusSpeed = 0;
 
   if (kvk) bonusSpeed += 25;
@@ -468,30 +450,21 @@ function calculate() {
   const effectiveSpeed = baseSpeed + bonusSpeed;
   const speedMultiplier = 1 + effectiveSpeed / 100;
 
-  // CAPACITY CALCULATION
-  let capacityMultiplier = 1;
-  let extraCapacity = 0;
-
-  if (enhancement) capacityMultiplier += 2;
-  if (noble) extraCapacity += 200;
+  // Add Noble Advisor capacity BEFORE applying Capacity Enhancement.
+  const capacityMultiplier = enhancement ? 3 : 1;
+  const capacityBeforeEnhancement =
+    baseCapacity + (noble ? 200 : 0);
 
   const finalCapacity =
-    Math.floor(baseCapacity * capacityMultiplier) +
-    extraCapacity;
+    Math.floor(capacityBeforeEnhancement * capacityMultiplier);
 
-  // TROOP QUANTITIES
   const infantry = getNumber("infantry");
   const cavalry = getNumber("cavalry");
   const archers = getNumber("archers");
 
-  const totalTroops =
-    infantry + cavalry + archers;
+  const totalTroops = infantry + cavalry + archers;
+  const totalPoints = totalTroops * tierInfo.points;
 
-  // KVK POINTS
-  const totalPoints =
-    totalTroops * tierInfo.points;
-
-  // SHARED TRAINING TIME
   const largestQuantity = Math.max(
     infantry,
     cavalry,
@@ -501,11 +474,9 @@ function calculate() {
   const baseTrainingTime =
     largestQuantity * tierInfo.time;
 
-  // CAPACITY ENHANCEMENT AFFECTS CAPACITY ONLY
   const totalSeconds =
     baseTrainingTime / speedMultiplier;
 
-  // TRAINING BATCHES
   let batches = 0;
 
   if (finalCapacity > 0) {
@@ -525,7 +496,6 @@ function calculate() {
     );
   }
 
-  // UPDATE RESULTS
   document.getElementById("totalTroops").textContent =
     formatNumber(totalTroops);
 
@@ -544,7 +514,6 @@ function calculate() {
   document.getElementById("batches").textContent =
     formatNumber(batches);
 
-  // BUFF BREAKDOWN
   let activeBuffs = [];
 
   if (enhancement) activeBuffs.push("Capacity Enhancement");
@@ -555,18 +524,13 @@ function calculate() {
     ? activeBuffs.join(" + ")
     : "No buffs selected";
 
-  // DETAILS
   let details = `
     <div><strong>Selected Tier:</strong> T${selectedTier}</div>
-
     <div><strong>Active Buffs:</strong> ${buffText}</div>
-
     <div><strong>Base Training Speed:</strong>
     ${formatNumber(baseSpeed)}%</div>
-
     <div><strong>Additional Speed:</strong>
     +${formatNumber(bonusSpeed)}%</div>
-
     <div><strong>Final Training Speed:</strong>
     <span class="highlight">${formatNumber(effectiveSpeed)}%</span></div>
 
@@ -575,11 +539,9 @@ function calculate() {
     <div><strong>Infantry:</strong>
     ${formatNumber(infantry)} troops ·
     ${formatNumber(infantry * tierInfo.points)} points</div>
-
     <div><strong>Cavalry:</strong>
     ${formatNumber(cavalry)} troops ·
     ${formatNumber(cavalry * tierInfo.points)} points</div>
-
     <div><strong>Archers:</strong>
     ${formatNumber(archers)} troops ·
     ${formatNumber(archers * tierInfo.points)} points</div>
@@ -588,10 +550,8 @@ function calculate() {
 
     <div><strong>Largest Troop Quantity:</strong>
     ${formatNumber(largestQuantity)}</div>
-
     <div><strong>Base Training Time:</strong>
     ${formatTime(baseTrainingTime)}</div>
-
     <div><strong>Actual Training Time:</strong>
     <span class="highlight">${formatTime(totalSeconds)}</span></div>
   `;
@@ -607,19 +567,22 @@ function calculate() {
   document.getElementById("details").innerHTML = details;
 }
 
-// FINAL CAPACITY
 function getFinalCapacity() {
   const baseCapacity = getNumber("capacity");
-  const enhancement = document.getElementById("enhancement").checked;
-  const noble = document.getElementById("noble").checked;
+  const enhancement =
+    document.getElementById("enhancement").checked;
+  const noble =
+    document.getElementById("noble").checked;
 
   const capacityMultiplier = enhancement ? 3 : 1;
-  const extraCapacity = noble ? 200 : 0;
+  const capacityBeforeEnhancement =
+    baseCapacity + (noble ? 200 : 0);
 
-  return Math.floor(baseCapacity * capacityMultiplier) + extraCapacity;
+  return Math.floor(
+    capacityBeforeEnhancement * capacityMultiplier
+  );
 }
 
-// AUTOMATIC TROOP QUANTITIES
 function applyCapacityToTroopFields() {
   const capacity = getFinalCapacity();
 
@@ -628,7 +591,6 @@ function applyCapacityToTroopFields() {
   });
 }
 
-// RESET
 function resetCalculator() {
   document.querySelectorAll('input[type="number"]').forEach(input => {
     input.value = 0;
@@ -644,7 +606,7 @@ function resetCalculator() {
   calculate();
 }
 
-// CAPACITY SETTINGS UPDATE TROOP QUANTITIES
+// Capacity changes and capacity buffs update all three troop quantities.
 ["capacity", "enhancement", "noble"].forEach(id => {
   const input = document.getElementById(id);
 
@@ -659,7 +621,7 @@ function resetCalculator() {
   });
 });
 
-// OTHER INPUTS ONLY RECALCULATE
+// Other inputs recalculate without overwriting manual troop quantities.
 ["speed", "kvk", "tier", "infantry", "cavalry", "archers"].forEach(id => {
   const input = document.getElementById(id);
 
@@ -667,7 +629,6 @@ function resetCalculator() {
   input.addEventListener("change", calculate);
 });
 
-// INITIAL CALCULATION
 applyCapacityToTroopFields();
 calculate();
 
