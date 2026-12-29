@@ -210,6 +210,26 @@ input:focus, select:focus {
   color: var(--gold);
 }
 
+.speedup-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.speedup-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.speedup-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
 .reset {
   width: 100%;
   padding: 13px;
@@ -240,8 +260,12 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .settings {
+  .settings, .speedup-inputs {
     grid-template-columns: 1fr;
+  }
+
+  .speedup-results {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .results {
@@ -254,7 +278,7 @@ footer {
 }
 
 @media(max-width: 380px) {
-  .results {
+  .results, .speedup-results {
     grid-template-columns: 1fr;
   }
 }
@@ -270,30 +294,42 @@ footer {
   <p>Troop Training & KVK Points Calculator</p>
 </header>
 
+<!-- TRAINING CONFIGURATION -->
 <section class="section">
+
   <h2>⚙ Training Configuration</h2>
+
   <div class="settings">
+
     <div>
       <label for="speed">Training Speed Bonus (%)</label>
       <input type="number" id="speed" min="0" value="0">
     </div>
+
     <div>
       <label for="capacity">Base Training Capacity</label>
       <input type="number" id="capacity" min="0" value="0">
     </div>
+
   </div>
+
 </section>
 
+<!-- BUFFS -->
 <section class="section">
+
   <h2>🔥 Available Buffs</h2>
+
   <div class="buff-list">
+
     <div class="buff">
       <label>
         <input type="checkbox" id="enhancement">
         Capacity Enhancement
       </label>
-      <small>+200% Speed<br>+200% Training Capacity</small>
+      <small>+200% Training Capacity</small>
     </div>
+
     <div class="buff">
       <label>
         <input type="checkbox" id="kvk">
@@ -301,6 +337,7 @@ footer {
       </label>
       <small>+25% Training Speed</small>
     </div>
+
     <div class="buff">
       <label>
         <input type="checkbox" id="noble">
@@ -308,11 +345,16 @@ footer {
       </label>
       <small>+50% Training Speed<br>+200 Additional Capacity</small>
     </div>
+
   </div>
+
 </section>
 
+<!-- TROOP TRAINING -->
 <section class="section">
+
   <h2>🛡 Troop Training</h2>
+
   <div class="tier-select">
     <label for="tier">Select Troop Tier</label>
     <select id="tier">
@@ -322,57 +364,119 @@ footer {
   </div>
 
   <div class="troops">
+
     <div class="troop-card">
       <h3>⚔ Infantry</h3>
+
       <div class="troop-input">
         <label for="infantry">Number of Infantry</label>
         <input type="number" id="infantry" min="0" value="0">
       </div>
     </div>
+
     <div class="troop-card">
       <h3>🐎 Cavalry</h3>
+
       <div class="troop-input">
         <label for="cavalry">Number of Cavalry</label>
         <input type="number" id="cavalry" min="0" value="0">
       </div>
     </div>
+
     <div class="troop-card">
       <h3>🏹 Archers</h3>
+
       <div class="troop-input">
         <label for="archers">Number of Archers</label>
         <input type="number" id="archers" min="0" value="0">
       </div>
     </div>
+
   </div>
+
 </section>
 
+<!-- SPEEDUP CALCULATOR -->
 <section class="section">
+
+  <h2>⏩ Speedup Calculator</h2>
+  <p class="speedup-note" style="margin-top:-8px;margin-bottom:16px">
+    Enter your available training speedups. Only complete training batches are counted, so the troop total is guaranteed.
+  </p>
+
+  <div class="speedup-inputs">
+    <div>
+      <label for="speedupDays">Days</label>
+      <input type="number" id="speedupDays" min="0" value="0">
+    </div>
+    <div>
+      <label for="speedupHours">Hours</label>
+      <input type="number" id="speedupHours" min="0" value="0">
+    </div>
+    <div>
+      <label for="speedupMinutes">Minutes</label>
+      <input type="number" id="speedupMinutes" min="0" value="0">
+    </div>
+  </div>
+
+  <div class="speedup-results">
+    <div class="result green">
+      <span>Troops You Can Train</span>
+      <strong id="speedupTroops">0</strong>
+    </div>
+    <div class="result">
+      <span>Estimated KVK Points</span>
+      <strong id="speedupPoints">0</strong>
+    </div>
+    <div class="result">
+      <span>Complete Batches</span>
+      <strong id="speedupBatches">0</strong>
+    </div>
+  </div>
+
+  <div class="details" id="speedupDetails">
+    Enter your speedups and training settings to see how many complete batches you can finish.
+  </div>
+
+</section>
+
+<!-- RESULTS -->
+<section class="section">
+
   <h2>📊 Training Results</h2>
+
   <div class="results">
+
     <div class="result">
       <span>Total Troops</span>
       <strong id="totalTroops">0</strong>
     </div>
+
     <div class="result">
       <span>Total KVK Points</span>
       <strong id="kvkPoints">0</strong>
     </div>
+
     <div class="result green">
       <span>Total Training Time</span>
       <strong id="totalTime">0d 0h 0m</strong>
     </div>
+
     <div class="result">
       <span>Effective Training Speed</span>
       <strong id="effectiveSpeed">0%</strong>
     </div>
+
     <div class="result">
       <span>Final Training Capacity</span>
       <strong id="finalCapacity">0</strong>
     </div>
+
     <div class="result">
       <span>Training Batches</span>
       <strong id="batches">0</strong>
     </div>
+
   </div>
 
   <div class="details" id="details">
@@ -382,6 +486,7 @@ footer {
   <button class="reset" onclick="resetCalculator()">
     RESET CALCULATOR
   </button>
+
 </section>
 
 <footer>
@@ -392,6 +497,7 @@ footer {
 
 <script>
 
+// BASE TROOP DATA
 const troopData = {
   9: {
     time: 131,
@@ -403,6 +509,7 @@ const troopData = {
   }
 };
 
+// GET INPUT VALUE
 function getNumber(id) {
   return Math.max(
     0,
@@ -410,11 +517,14 @@ function getNumber(id) {
   );
 }
 
+// NUMBER FORMATTING
 function formatNumber(number) {
   return Math.round(number).toLocaleString();
 }
 
+// TIME FORMATTING
 function formatTime(seconds) {
+
   seconds = Math.round(seconds);
 
   const days = Math.floor(seconds / 86400);
@@ -425,13 +535,18 @@ function formatTime(seconds) {
   return `${days}d ${hours}h ${minutes}m ${secs}s`;
 }
 
+// MAIN CALCULATION
 function calculate() {
+
+  // BASE SETTINGS
   const baseSpeed = getNumber("speed");
   const baseCapacity = getNumber("capacity");
 
+  // SELECTED TIER
   const selectedTier = getNumber("tier");
   const tierInfo = troopData[selectedTier];
 
+  // BUFF SELECTIONS
   const enhancement =
     document.getElementById("enhancement").checked;
 
@@ -441,29 +556,40 @@ function calculate() {
   const noble =
     document.getElementById("noble").checked;
 
-  // Capacity Enhancement does not change Bonus Overview speed.
+  // ADD SPEED BUFFS
+  // Capacity Enhancement does not change the Bonus Overview speed.
   let bonusSpeed = 0;
 
   if (kvk) bonusSpeed += 25;
   if (noble) bonusSpeed += 50;
 
   const effectiveSpeed = baseSpeed + bonusSpeed;
-  const speedMultiplier = 1 + effectiveSpeed / 100;
 
-  // Add Noble Advisor capacity BEFORE applying Capacity Enhancement.
+  const speedMultiplier =
+    1 + effectiveSpeed / 100;
+
+  // CALCULATE CAPACITY
   const capacityMultiplier = enhancement ? 3 : 1;
-  const capacityBeforeEnhancement =
-    baseCapacity + (noble ? 200 : 0);
+  const capacityBeforeEnhancement = baseCapacity + (noble ? 200 : 0);
 
   const finalCapacity =
     Math.floor(capacityBeforeEnhancement * capacityMultiplier);
 
+  // TROOP QUANTITIES
   const infantry = getNumber("infantry");
   const cavalry = getNumber("cavalry");
   const archers = getNumber("archers");
 
-  const totalTroops = infantry + cavalry + archers;
-  const totalPoints = totalTroops * tierInfo.points;
+  const totalTroops =
+    infantry + cavalry + archers;
+
+  // KVK POINTS
+  const totalPoints =
+    totalTroops * tierInfo.points;
+
+  // SHARED TRAINING TIME
+  // Troop types train simultaneously.
+  // The largest quantity determines duration.
 
   const largestQuantity = Math.max(
     infantry,
@@ -474,12 +600,18 @@ function calculate() {
   const baseTrainingTime =
     largestQuantity * tierInfo.time;
 
+  // Capacity Enhancement affects troop capacity only, not training speed or time.
   const totalSeconds =
     baseTrainingTime / speedMultiplier;
+
+  // TRAINING BATCHES
+  // Calculate the batches required by each troop type.
+  // They are trained simultaneously.
 
   let batches = 0;
 
   if (finalCapacity > 0) {
+
     const infantryBatches =
       Math.ceil(infantry / finalCapacity);
 
@@ -494,8 +626,10 @@ function calculate() {
       cavalryBatches,
       archerBatches
     );
+
   }
 
+  // UPDATE MAIN RESULTS
   document.getElementById("totalTroops").textContent =
     formatNumber(totalTroops);
 
@@ -514,6 +648,7 @@ function calculate() {
   document.getElementById("batches").textContent =
     formatNumber(batches);
 
+  // BUFF BREAKDOWN
   let activeBuffs = [];
 
   if (enhancement) activeBuffs.push("Capacity Enhancement");
@@ -524,13 +659,18 @@ function calculate() {
     ? activeBuffs.join(" + ")
     : "No buffs selected";
 
+  // DETAILED RESULTS
   let details = `
     <div><strong>Selected Tier:</strong> T${selectedTier}</div>
+
     <div><strong>Active Buffs:</strong> ${buffText}</div>
+
     <div><strong>Base Training Speed:</strong>
     ${formatNumber(baseSpeed)}%</div>
+
     <div><strong>Additional Speed:</strong>
     +${formatNumber(bonusSpeed)}%</div>
+
     <div><strong>Final Training Speed:</strong>
     <span class="highlight">${formatNumber(effectiveSpeed)}%</span></div>
 
@@ -539,9 +679,11 @@ function calculate() {
     <div><strong>Infantry:</strong>
     ${formatNumber(infantry)} troops ·
     ${formatNumber(infantry * tierInfo.points)} points</div>
+
     <div><strong>Cavalry:</strong>
     ${formatNumber(cavalry)} troops ·
     ${formatNumber(cavalry * tierInfo.points)} points</div>
+
     <div><strong>Archers:</strong>
     ${formatNumber(archers)} troops ·
     ${formatNumber(archers * tierInfo.points)} points</div>
@@ -550,48 +692,90 @@ function calculate() {
 
     <div><strong>Largest Troop Quantity:</strong>
     ${formatNumber(largestQuantity)}</div>
+
     <div><strong>Base Training Time:</strong>
     ${formatTime(baseTrainingTime)}</div>
+
     <div><strong>Actual Training Time:</strong>
     <span class="highlight">${formatTime(totalSeconds)}</span></div>
   `;
 
   if (totalTroops > 0 && finalCapacity <= 0) {
+
     details += `
       <div style="color:#e8b84c">
         Enter a valid training capacity to calculate batches.
       </div>
     `;
+
   }
 
   document.getElementById("details").innerHTML = details;
+
 }
 
-function getFinalCapacity() {
-  const baseCapacity = getNumber("capacity");
-  const enhancement =
-    document.getElementById("enhancement").checked;
-  const noble =
-    document.getElementById("noble").checked;
+// SPEEDUP CALCULATOR
+// Counts only complete batches at the current final training capacity.
+function calculateSpeedups() {
+  const days = getNumber("speedupDays");
+  const hours = getNumber("speedupHours");
+  const minutes = getNumber("speedupMinutes");
+  const availableSpeedupSeconds =
+    days * 86400 + hours * 3600 + minutes * 60;
 
-  const capacityMultiplier = enhancement ? 3 : 1;
-  const capacityBeforeEnhancement =
-    baseCapacity + (noble ? 200 : 0);
-
-  return Math.floor(
-    capacityBeforeEnhancement * capacityMultiplier
-  );
-}
-
-function applyCapacityToTroopFields() {
+  const selectedTier = getNumber("tier");
+  const tierInfo = troopData[selectedTier];
+  const baseSpeed = getNumber("speed");
+  const kvk = document.getElementById("kvk").checked;
+  const noble = document.getElementById("noble").checked;
+  const bonusSpeed = (kvk ? 25 : 0) + (noble ? 50 : 0);
+  const speedMultiplier = 1 + (baseSpeed + bonusSpeed) / 100;
   const capacity = getFinalCapacity();
 
-  ["infantry", "cavalry", "archers"].forEach(id => {
-    document.getElementById(id).value = capacity;
-  });
+  const secondsPerBatch = capacity > 0
+    ? Math.ceil((capacity * tierInfo.time) / speedMultiplier)
+    : 0;
+
+  const completeBatches = secondsPerBatch > 0
+    ? Math.floor(availableSpeedupSeconds / secondsPerBatch)
+    : 0;
+
+  const guaranteedTroops = completeBatches * capacity;
+  const guaranteedPoints = guaranteedTroops * tierInfo.points;
+  const usedSeconds = completeBatches * secondsPerBatch;
+  const remainingSeconds = Math.max(0, availableSpeedupSeconds - usedSeconds);
+
+  document.getElementById("speedupTroops").textContent =
+    formatNumber(guaranteedTroops);
+  document.getElementById("speedupPoints").textContent =
+    formatNumber(guaranteedPoints);
+  document.getElementById("speedupBatches").textContent =
+    formatNumber(completeBatches);
+
+  let details = `
+    <div><strong>Available Speedups:</strong> ${formatTime(availableSpeedupSeconds)}</div>
+    <div><strong>Selected Tier:</strong> T${selectedTier}</div>
+    <div><strong>Troops per Batch:</strong> ${formatNumber(capacity)}</div>
+    <div><strong>Training Time per Batch:</strong> ${formatTime(secondsPerBatch)}</div>
+    <hr style="border-color:#293548">
+    <div><strong>Speedups Used:</strong> ${formatTime(usedSeconds)}</div>
+    <div><strong>Speedups Remaining:</strong> ${formatTime(remainingSeconds)}</div>
+    <div><strong>Guaranteed Troops:</strong> <span class="highlight">${formatNumber(guaranteedTroops)}</span></div>
+    <div><strong>Guaranteed KVK Points:</strong> <span class="highlight">${formatNumber(guaranteedPoints)}</span></div>
+  `;
+
+  if (capacity <= 0) {
+    details = `<div style="color:#e8b84c">Enter a base training capacity to calculate complete batches.</div>`;
+  } else if (availableSpeedupSeconds > 0 && completeBatches === 0) {
+    details += `<div style="color:#e8b84c">Your speedups are not enough to finish one full batch. Partial batches are not counted.</div>`;
+  }
+
+  document.getElementById("speedupDetails").innerHTML = details;
 }
 
+// RESET
 function resetCalculator() {
+
   document.querySelectorAll('input[type="number"]').forEach(input => {
     input.value = 0;
   });
@@ -604,33 +788,71 @@ function resetCalculator() {
 
   applyCapacityToTroopFields();
   calculate();
+  calculateSpeedups();
 }
 
-// Capacity changes and capacity buffs update all three troop quantities.
+// AUTOMATIC CAPACITY-BASED TROOP QUANTITIES
+// Changing base capacity or a capacity buff fills all three troop fields
+// with the newly calculated capacity. Manual troop edits remain in place
+// until one of those capacity settings changes again.
+function getFinalCapacity() {
+  const baseCapacity = getNumber("capacity");
+  const enhancement = document.getElementById("enhancement").checked;
+  const noble = document.getElementById("noble").checked;
+
+  const capacityMultiplier = enhancement ? 3 : 1;
+  const capacityBeforeEnhancement = baseCapacity + (noble ? 200 : 0);
+
+  return Math.floor(capacityBeforeEnhancement * capacityMultiplier);
+}
+
+function applyCapacityToTroopFields() {
+  const capacity = getFinalCapacity();
+
+  ["infantry", "cavalry", "archers"].forEach(id => {
+    document.getElementById(id).value = capacity;
+  });
+}
+
+// Capacity settings update all three troop quantities automatically.
 ["capacity", "enhancement", "noble"].forEach(id => {
   const input = document.getElementById(id);
-
   input.addEventListener("input", () => {
     applyCapacityToTroopFields();
     calculate();
+    calculateSpeedups();
   });
-
   input.addEventListener("change", () => {
     applyCapacityToTroopFields();
     calculate();
+    calculateSpeedups();
   });
 });
 
-// Other inputs recalculate without overwriting manual troop quantities.
+// Other inputs only recalculate; manually entered troop quantities are preserved.
 ["speed", "kvk", "tier", "infantry", "cavalry", "archers"].forEach(id => {
   const input = document.getElementById(id);
-
-  input.addEventListener("input", calculate);
-  input.addEventListener("change", calculate);
+  input.addEventListener("input", () => {
+    calculate();
+    calculateSpeedups();
+  });
+  input.addEventListener("change", () => {
+    calculate();
+    calculateSpeedups();
+  });
 });
 
+// Speedup amount fields recalculate the speedup results only.
+["speedupDays", "speedupHours", "speedupMinutes"].forEach(id => {
+  const input = document.getElementById(id);
+  input.addEventListener("input", calculateSpeedups);
+  input.addEventListener("change", calculateSpeedups);
+});
+
+// INITIAL VALUES: start each troop type at the current final capacity.
 applyCapacityToTroopFields();
 calculate();
+calculateSpeedups();
 
 </script>
 
