@@ -230,6 +230,35 @@ input:focus, select:focus {
   margin-top: 12px;
 }
 
+/* SPEEDUP DROPDOWN */
+.speedup-dropdown summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: bold;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.speedup-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.dropdown-arrow {
+  transition: transform 0.2s;
+  font-size: 13px;
+}
+
+.speedup-dropdown[open] .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.speedup-dropdown .speedup-note {
+  margin-top: 18px;
+}
+
 .reset {
   width: 100%;
   padding: 13px;
@@ -396,47 +425,59 @@ footer {
 
 </section>
 
-<!-- SPEEDUP CALCULATOR -->
+<!-- COLLAPSIBLE SPEEDUP CALCULATOR -->
 <section class="section">
 
-  <h2>⏩ Speedup Calculator</h2>
-  <p class="speedup-note" style="margin-top:-8px;margin-bottom:16px">
-    Enter your available training speedups. Only complete training batches are counted, so the troop total is guaranteed.
-  </p>
+  <details class="speedup-dropdown">
 
-  <div class="speedup-inputs">
-    <div>
-      <label for="speedupDays">Days</label>
-      <input type="number" id="speedupDays" min="0" value="0">
-    </div>
-    <div>
-      <label for="speedupHours">Hours</label>
-      <input type="number" id="speedupHours" min="0" value="0">
-    </div>
-    <div>
-      <label for="speedupMinutes">Minutes</label>
-      <input type="number" id="speedupMinutes" min="0" value="0">
-    </div>
-  </div>
+    <summary>
+      <span>⏩ Speedup Calculator</span>
+      <span class="dropdown-arrow">▼</span>
+    </summary>
 
-  <div class="speedup-results">
-    <div class="result green">
-      <span>Troops You Can Train</span>
-      <strong id="speedupTroops">0</strong>
-    </div>
-    <div class="result">
-      <span>Estimated KVK Points</span>
-      <strong id="speedupPoints">0</strong>
-    </div>
-    <div class="result">
-      <span>Complete Batches</span>
-      <strong id="speedupBatches">0</strong>
-    </div>
-  </div>
+    <p class="speedup-note">
+      Enter your available training speedups. Only complete training batches are counted, so the troop total is guaranteed.
+    </p>
 
-  <div class="details" id="speedupDetails">
-    Enter your speedups and training settings to see how many complete batches you can finish.
-  </div>
+    <div class="speedup-inputs">
+      <div>
+        <label for="speedupDays">Days</label>
+        <input type="number" id="speedupDays" min="0" value="0">
+      </div>
+
+      <div>
+        <label for="speedupHours">Hours</label>
+        <input type="number" id="speedupHours" min="0" value="0">
+      </div>
+
+      <div>
+        <label for="speedupMinutes">Minutes</label>
+        <input type="number" id="speedupMinutes" min="0" value="0">
+      </div>
+    </div>
+
+    <div class="speedup-results">
+      <div class="result green">
+        <span>Troops You Can Train</span>
+        <strong id="speedupTroops">0</strong>
+      </div>
+
+      <div class="result">
+        <span>Estimated KVK Points</span>
+        <strong id="speedupPoints">0</strong>
+      </div>
+
+      <div class="result">
+        <span>Complete Batches</span>
+        <strong id="speedupBatches">0</strong>
+      </div>
+    </div>
+
+    <div class="details" id="speedupDetails">
+      Enter your speedups and training settings to see how many complete batches you can finish.
+    </div>
+
+  </details>
 
 </section>
 
