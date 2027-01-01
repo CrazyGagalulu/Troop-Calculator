@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KVK Forge | Points Calculator</title>
+<title>KingShot Troop Calculator Thingy</title>
 
 <style>
 :root {
@@ -67,49 +67,16 @@ h2 {
   margin: 0 0 18px;
 }
 
-.section-note {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-  margin: -8px 0 18px;
-}
-
-.speedup-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.speedup-card,
-.item-card {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-}
-
-.speedup-card h3,
-.item-card h3 {
-  margin: 0 0 15px;
-  font-size: 15px;
-}
-
-.time-inputs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-}
-
 label {
   display: block;
   color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 7px;
+  font-size: 13px;
+  margin-bottom: 8px;
 }
 
-input {
+input, select {
   width: 100%;
-  padding: 11px;
+  padding: 12px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 7px;
@@ -118,44 +85,85 @@ input {
   outline: none;
 }
 
-input:focus {
+input:focus, select:focus {
   border-color: var(--gold);
 }
 
-.card-points {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.card-points strong {
-  color: var(--gold);
-  font-size: 18px;
-}
-
-.item-grid {
+.settings {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 15px;
 }
 
-.item-card input {
-  margin-top: 4px;
+.buff-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
-.item-card .card-points {
-  margin-top: 14px;
+.buff {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 14px;
+  transition: border-color 0.2s;
+}
+
+.buff:has(input:checked) {
+  border-color: var(--gold);
+}
+
+.buff label {
+  color: var(--text);
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.buff input {
+  width: auto;
+  accent-color: var(--gold);
+}
+
+.buff small {
+  display: block;
+  color: var(--muted);
+  margin: 8px 0 0 24px;
+  line-height: 1.5;
+}
+
+.tier-select {
+  max-width: 250px;
+  margin-bottom: 20px;
+}
+
+.troops {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.troop-card {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.troop-card h3 {
+  margin: 0 0 15px;
+  font-size: 16px;
+}
+
+.troop-input label {
+  color: var(--text);
 }
 
 .results {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 
@@ -182,18 +190,6 @@ input:focus {
 
 .result.green strong {
   color: var(--green);
-}
-
-.grand-total {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, #202b3b, #182333);
-  border-color: #75602f;
-  padding: 23px 12px;
-}
-
-.grand-total strong {
-  color: var(--green);
-  font-size: 32px;
 }
 
 .details {
@@ -240,27 +236,26 @@ footer {
 }
 
 @media(max-width: 700px) {
-  .speedup-grid,
-  .item-grid {
+  .troops, .buff-list {
     grid-template-columns: 1fr;
   }
 
-  header h1 {
-    font-size: 26px;
-  }
-}
-
-@media(max-width: 380px) {
-  .time-inputs {
+  .settings {
     grid-template-columns: 1fr;
   }
 
   .results {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .grand-total {
-    grid-column: auto;
+  header h1 {
+    font-size: 25px;
+  }
+}
+
+@media(max-width: 380px) {
+  .results {
+    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -271,231 +266,153 @@ footer {
 <div class="container">
 
 <header>
-  <h1>⚔ KVK FORGE</h1>
-  <p>Your complete Kingdom vs Kingdom points calculator</p>
+  <h1>⚔ TROOP FORGE</h1>
+  <p>Troop Training & KVK Points Calculator</p>
 </header>
 
-<!-- SPEEDUPS -->
+<!-- TRAINING CONFIGURATION -->
 <section class="section">
 
-  <h2>⏩ Speedups</h2>
+  <h2>⚙ Training Configuration</h2>
 
-  <p class="section-note">
-    Enter the speedups available in your backpack.
-    Every minute of eligible speedups gives 30 KVK points.
-  </p>
+  <div class="settings">
 
-  <div class="speedup-grid">
+    <div>
+      <label for="speed">Training Speed Bonus (%)</label>
+      <input type="number" id="speed" min="0" value="0">
+    </div>
 
-    <div class="speedup-card">
-      <h3>🏗 Construction Speedups</h3>
+    <div>
+      <label for="capacity">Base Training Capacity</label>
+      <input type="number" id="capacity" min="0" value="0">
+    </div>
 
-      <div class="time-inputs">
-        <div>
-          <label for="constructionDays">Days</label>
-          <input type="number" id="constructionDays" min="0" step="1" value="0">
-        </div>
-        <div>
-          <label for="constructionHours">Hours</label>
-          <input type="number" id="constructionHours" min="0" step="1" value="0">
-        </div>
-        <div>
-          <label for="constructionMinutes">Minutes</label>
-          <input type="number" id="constructionMinutes" min="0" step="1" value="0">
-        </div>
-      </div>
+  </div>
 
-      <div class="card-points">
-        <span>KVK Points</span>
-        <strong id="constructionPoints">0</strong>
+</section>
+
+<!-- BUFFS -->
+<section class="section">
+
+  <h2>🔥 Available Buffs</h2>
+
+  <div class="buff-list">
+
+    <div class="buff">
+      <label>
+        <input type="checkbox" id="enhancement">
+        Capacity Enhancement
+      </label>
+      <small>+200% Speed<br>+200% Training Capacity</small>
+    </div>
+
+    <div class="buff">
+      <label>
+        <input type="checkbox" id="kvk">
+        KVK Bonus
+      </label>
+      <small>+25% Training Speed</small>
+    </div>
+
+    <div class="buff">
+      <label>
+        <input type="checkbox" id="noble">
+        Noble Advisor
+      </label>
+      <small>+50% Training Speed<br>+200 Additional Capacity</small>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TROOP TRAINING -->
+<section class="section">
+
+  <h2>🛡 Troop Training</h2>
+
+  <div class="tier-select">
+    <label for="tier">Select Troop Tier</label>
+    <select id="tier">
+      <option value="9">Tier 9</option>
+      <option value="10">Tier 10</option>
+    </select>
+  </div>
+
+  <div class="troops">
+
+    <div class="troop-card">
+      <h3>⚔ Infantry</h3>
+
+      <div class="troop-input">
+        <label for="infantry">Number of Infantry</label>
+        <input type="number" id="infantry" min="0" value="0">
       </div>
     </div>
 
-    <div class="speedup-card">
-      <h3>🔬 Research Speedups</h3>
+    <div class="troop-card">
+      <h3>🐎 Cavalry</h3>
 
-      <div class="time-inputs">
-        <div>
-          <label for="researchDays">Days</label>
-          <input type="number" id="researchDays" min="0" step="1" value="0">
-        </div>
-        <div>
-          <label for="researchHours">Hours</label>
-          <input type="number" id="researchHours" min="0" step="1" value="0">
-        </div>
-        <div>
-          <label for="researchMinutes">Minutes</label>
-          <input type="number" id="researchMinutes" min="0" step="1" value="0">
-        </div>
-      </div>
-
-      <div class="card-points">
-        <span>KVK Points</span>
-        <strong id="researchPoints">0</strong>
+      <div class="troop-input">
+        <label for="cavalry">Number of Cavalry</label>
+        <input type="number" id="cavalry" min="0" value="0">
       </div>
     </div>
 
-    <div class="speedup-card">
-      <h3>🛡 Troop Training Speedups</h3>
+    <div class="troop-card">
+      <h3>🏹 Archers</h3>
 
-      <div class="time-inputs">
-        <div>
-          <label for="troopDays">Days</label>
-          <input type="number" id="troopDays" min="0" step="1" value="0">
-        </div>
-        <div>
-          <label for="troopHours">Hours</label>
-          <input type="number" id="troopHours" min="0" step="1" value="0">
-        </div>
-        <div>
-          <label for="troopMinutes">Minutes</label>
-          <input type="number" id="troopMinutes" min="0" step="1" value="0">
-        </div>
-      </div>
-
-      <div class="card-points">
-        <span>KVK Points</span>
-        <strong id="troopPoints">0</strong>
-      </div>
-    </div>
-
-    <div class="speedup-card">
-      <h3>⚡ General Speedups</h3>
-
-      <div class="time-inputs">
-        <div>
-          <label for="generalDays">Days</label>
-          <input type="number" id="generalDays" min="0" step="1" value="0">
-        </div>
-        <div>
-          <label for="generalHours">Hours</label>
-          <input type="number" id="generalHours" min="0" step="1" value="0">
-        </div>
-        <div>
-          <label for="generalMinutes">Minutes</label>
-          <input type="number" id="generalMinutes" min="0" step="1" value="0">
-        </div>
-      </div>
-
-      <div class="card-points">
-        <span>KVK Points</span>
-        <strong id="generalPoints">0</strong>
+      <div class="troop-input">
+        <label for="archers">Number of Archers</label>
+        <input type="number" id="archers" min="0" value="0">
       </div>
     </div>
 
   </div>
+
 </section>
 
-<!-- HERO SHARDS -->
+<!-- RESULTS -->
 <section class="section">
 
-  <h2>🦸 Hero Shards</h2>
-
-  <p class="section-note">
-    Enter the number of shards you plan to use.
-  </p>
-
-  <div class="item-grid">
-
-    <div class="item-card">
-      <h3>Rare Hero Shards</h3>
-      <label for="rareShards">Number of shards</label>
-      <input type="number" id="rareShards" min="0" step="1" value="0">
-
-      <div class="card-points">
-        <span>350 points each</span>
-        <strong id="rarePoints">0</strong>
-      </div>
-    </div>
-
-    <div class="item-card">
-      <h3>Epic Hero Shards</h3>
-      <label for="epicShards">Number of shards</label>
-      <input type="number" id="epicShards" min="0" step="1" value="0">
-
-      <div class="card-points">
-        <span>1,220 points each</span>
-        <strong id="epicPoints">0</strong>
-      </div>
-    </div>
-
-    <div class="item-card">
-      <h3>Mythic Hero Shards</h3>
-      <label for="mythicShards">Number of shards</label>
-      <input type="number" id="mythicShards" min="0" step="1" value="0">
-
-      <div class="card-points">
-        <span>3,040 points each</span>
-        <strong id="mythicPoints">0</strong>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- MATERIALS -->
-<section class="section">
-
-  <h2>💎 Resources & Materials</h2>
-
-  <div class="item-grid">
-
-    <div class="item-card">
-      <h3>💠 Mithril</h3>
-      <label for="mithril">Number of Mithril</label>
-      <input type="number" id="mithril" min="0" step="1" value="0">
-
-      <div class="card-points">
-        <span>40,000 points each</span>
-        <strong id="mithrilPoints">0</strong>
-      </div>
-    </div>
-
-    <div class="item-card">
-      <h3>🔨 Forge Hammers</h3>
-      <label for="hammers">Number of Forge Hammers</label>
-      <input type="number" id="hammers" min="0" step="1" value="0">
-
-      <div class="card-points">
-        <span>4,000 points each</span>
-        <strong id="hammerPoints">0</strong>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- TOTAL RESULTS -->
-<section class="section">
-
-  <h2>📊 KVK Points Summary</h2>
+  <h2>📊 Training Results</h2>
 
   <div class="results">
 
     <div class="result">
-      <span>Speedup Points</span>
-      <strong id="totalSpeedupPoints">0</strong>
+      <span>Total Troops</span>
+      <strong id="totalTroops">0</strong>
     </div>
 
     <div class="result">
-      <span>Hero Shard Points</span>
-      <strong id="totalShardPoints">0</strong>
+      <span>Total KVK Points</span>
+      <strong id="kvkPoints">0</strong>
+    </div>
+
+    <div class="result green">
+      <span>Total Training Time</span>
+      <strong id="totalTime">0d 0h 0m</strong>
     </div>
 
     <div class="result">
-      <span>Material Points</span>
-      <strong id="totalMaterialPoints">0</strong>
+      <span>Effective Training Speed</span>
+      <strong id="effectiveSpeed">0%</strong>
     </div>
 
-    <div class="result grand-total">
-      <span>TOTAL KVK POINTS</span>
-      <strong id="grandTotal">0</strong>
+    <div class="result">
+      <span>Final Training Capacity</span>
+      <strong id="finalCapacity">0</strong>
+    </div>
+
+    <div class="result">
+      <span>Training Batches</span>
+      <strong id="batches">0</strong>
     </div>
 
   </div>
 
-  <div class="details" id="summaryDetails">
-    Enter your items and speedups to see your KVK points breakdown.
+  <div class="details" id="details">
+    Enter your training information to see the breakdown.
   </div>
 
   <button class="reset" onclick="resetCalculator()">
@@ -505,183 +422,228 @@ footer {
 </section>
 
 <footer>
-  KVK FORGE · KINGDOM VS KINGDOM POINTS CALCULATOR
+  TROOP FORGE · KVK TRAINING CALCULATOR
 </footer>
 
 </div>
 
 <script>
 
-// POINT VALUES
-const POINTS = {
-  speedupMinute: 30,
-  rareShard: 350,
-  epicShard: 1220,
-  mythicShard: 3040,
-  mithril: 40000,
-  hammer: 4000
+// BASE TROOP DATA
+const troopData = {
+  9: {
+    time: 131,
+    points: 45
+  },
+  10: {
+    time: 152,
+    points: 60
+  }
 };
 
-// GET A NON-NEGATIVE INPUT VALUE
+// GET INPUT VALUE
 function getNumber(id) {
   return Math.max(
     0,
-    Math.floor(Number(document.getElementById(id).value) || 0)
+    Number(document.getElementById(id).value) || 0
   );
 }
 
-// FORMAT NUMBERS
+// NUMBER FORMATTING
 function formatNumber(number) {
   return Math.round(number).toLocaleString();
 }
 
-// CALCULATE SPEEDUP POINTS
-function calculateSpeedup(prefix) {
+// TIME FORMATTING
+function formatTime(seconds) {
 
-  const days = getNumber(prefix + "Days");
-  const hours = getNumber(prefix + "Hours");
-  const minutes = getNumber(prefix + "Minutes");
+  seconds = Math.round(seconds);
 
-  const totalMinutes =
-    days * 1440 +
-    hours * 60 +
-    minutes;
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
 
-  return totalMinutes * POINTS.speedupMinute;
+  return `${days}d ${hours}h ${minutes}m ${secs}s`;
 }
 
-// MAIN CALCULATOR
+// MAIN CALCULATION
 function calculate() {
 
-  // SPEEDUP POINTS
-  const constructionPoints = calculateSpeedup("construction");
-  const researchPoints = calculateSpeedup("research");
-  const troopPoints = calculateSpeedup("troop");
-  const generalPoints = calculateSpeedup("general");
+  // BASE SETTINGS
+  const baseSpeed = getNumber("speed");
+  const baseCapacity = getNumber("capacity");
 
-  document.getElementById("constructionPoints").textContent =
-    formatNumber(constructionPoints);
+  // SELECTED TIER
+  const selectedTier = getNumber("tier");
+  const tierInfo = troopData[selectedTier];
 
-  document.getElementById("researchPoints").textContent =
-    formatNumber(researchPoints);
+  // BUFF SELECTIONS
+  const enhancement =
+    document.getElementById("enhancement").checked;
 
-  document.getElementById("troopPoints").textContent =
-    formatNumber(troopPoints);
+  const kvk =
+    document.getElementById("kvk").checked;
 
-  document.getElementById("generalPoints").textContent =
-    formatNumber(generalPoints);
+  const noble =
+    document.getElementById("noble").checked;
 
-  const totalSpeedupPoints =
-    constructionPoints +
-    researchPoints +
-    troopPoints +
-    generalPoints;
+  // ADD SPEED BUFFS
+  // Capacity Enhancement does not change the Bonus Overview speed.
+  let bonusSpeed = 0;
 
-  // HERO SHARD POINTS
-  const rarePoints =
-    getNumber("rareShards") * POINTS.rareShard;
+  if (kvk) bonusSpeed += 25;
+  if (noble) bonusSpeed += 50;
 
-  const epicPoints =
-    getNumber("epicShards") * POINTS.epicShard;
+  const effectiveSpeed = baseSpeed + bonusSpeed;
 
-  const mythicPoints =
-    getNumber("mythicShards") * POINTS.mythicShard;
+  const speedMultiplier =
+    1 + effectiveSpeed / 100;
 
-  document.getElementById("rarePoints").textContent =
-    formatNumber(rarePoints);
+  // CALCULATE CAPACITY
+  const capacityMultiplier = enhancement ? 3 : 1;
+  const capacityBeforeEnhancement = baseCapacity + (noble ? 200 : 0);
 
-  document.getElementById("epicPoints").textContent =
-    formatNumber(epicPoints);
+  const finalCapacity =
+    Math.floor(capacityBeforeEnhancement * capacityMultiplier);
 
-  document.getElementById("mythicPoints").textContent =
-    formatNumber(mythicPoints);
+  // TROOP QUANTITIES
+  const infantry = getNumber("infantry");
+  const cavalry = getNumber("cavalry");
+  const archers = getNumber("archers");
 
-  const totalShardPoints =
-    rarePoints + epicPoints + mythicPoints;
+  const totalTroops =
+    infantry + cavalry + archers;
 
-  // MATERIAL POINTS
-  const mithrilPoints =
-    getNumber("mithril") * POINTS.mithril;
+  // KVK POINTS
+  const totalPoints =
+    totalTroops * tierInfo.points;
 
-  const hammerPoints =
-    getNumber("hammers") * POINTS.hammer;
+  // SHARED TRAINING TIME
+  // Troop types train simultaneously.
+  // The largest quantity determines duration.
 
-  document.getElementById("mithrilPoints").textContent =
-    formatNumber(mithrilPoints);
+  const largestQuantity = Math.max(
+    infantry,
+    cavalry,
+    archers
+  );
 
-  document.getElementById("hammerPoints").textContent =
-    formatNumber(hammerPoints);
+  const baseTrainingTime =
+    largestQuantity * tierInfo.time;
 
-  const totalMaterialPoints =
-    mithrilPoints + hammerPoints;
+  // Capacity Enhancement affects troop capacity only, not training speed or time.
+  const totalSeconds =
+    baseTrainingTime / speedMultiplier;
 
-  // GRAND TOTAL
-  const grandTotal =
-    totalSpeedupPoints +
-    totalShardPoints +
-    totalMaterialPoints;
+  // TRAINING BATCHES
+  // Calculate the batches required by each troop type.
+  // They are trained simultaneously.
 
-  document.getElementById("totalSpeedupPoints").textContent =
-    formatNumber(totalSpeedupPoints);
+  let batches = 0;
 
-  document.getElementById("totalShardPoints").textContent =
-    formatNumber(totalShardPoints);
+  if (finalCapacity > 0) {
 
-  document.getElementById("totalMaterialPoints").textContent =
-    formatNumber(totalMaterialPoints);
+    const infantryBatches =
+      Math.ceil(infantry / finalCapacity);
 
-  document.getElementById("grandTotal").textContent =
-    formatNumber(grandTotal);
+    const cavalryBatches =
+      Math.ceil(cavalry / finalCapacity);
 
-  // SUMMARY BREAKDOWN
-  const details = `
-    <div><strong>Construction Speedups:</strong>
-    ${formatNumber(constructionPoints)} points</div>
+    const archerBatches =
+      Math.ceil(archers / finalCapacity);
 
-    <div><strong>Research Speedups:</strong>
-    ${formatNumber(researchPoints)} points</div>
+    batches = Math.max(
+      infantryBatches,
+      cavalryBatches,
+      archerBatches
+    );
 
-    <div><strong>Troop Training Speedups:</strong>
-    ${formatNumber(troopPoints)} points</div>
+  }
 
-    <div><strong>General Speedups:</strong>
-    ${formatNumber(generalPoints)} points</div>
+  // UPDATE MAIN RESULTS
+  document.getElementById("totalTroops").textContent =
+    formatNumber(totalTroops);
+
+  document.getElementById("kvkPoints").textContent =
+    formatNumber(totalPoints);
+
+  document.getElementById("totalTime").textContent =
+    formatTime(totalSeconds);
+
+  document.getElementById("effectiveSpeed").textContent =
+    formatNumber(effectiveSpeed) + "%";
+
+  document.getElementById("finalCapacity").textContent =
+    formatNumber(finalCapacity);
+
+  document.getElementById("batches").textContent =
+    formatNumber(batches);
+
+  // BUFF BREAKDOWN
+  let activeBuffs = [];
+
+  if (enhancement) activeBuffs.push("Capacity Enhancement");
+  if (kvk) activeBuffs.push("KVK Bonus");
+  if (noble) activeBuffs.push("Noble Advisor");
+
+  const buffText = activeBuffs.length
+    ? activeBuffs.join(" + ")
+    : "No buffs selected";
+
+  // DETAILED RESULTS
+  let details = `
+    <div><strong>Selected Tier:</strong> T${selectedTier}</div>
+
+    <div><strong>Active Buffs:</strong> ${buffText}</div>
+
+    <div><strong>Base Training Speed:</strong>
+    ${formatNumber(baseSpeed)}%</div>
+
+    <div><strong>Additional Speed:</strong>
+    +${formatNumber(bonusSpeed)}%</div>
+
+    <div><strong>Final Training Speed:</strong>
+    <span class="highlight">${formatNumber(effectiveSpeed)}%</span></div>
 
     <hr style="border-color:#293548">
 
-    <div><strong>Rare Hero Shards:</strong>
-    ${formatNumber(rarePoints)} points</div>
+    <div><strong>Infantry:</strong>
+    ${formatNumber(infantry)} troops ·
+    ${formatNumber(infantry * tierInfo.points)} points</div>
 
-    <div><strong>Epic Hero Shards:</strong>
-    ${formatNumber(epicPoints)} points</div>
+    <div><strong>Cavalry:</strong>
+    ${formatNumber(cavalry)} troops ·
+    ${formatNumber(cavalry * tierInfo.points)} points</div>
 
-    <div><strong>Mythic Hero Shards:</strong>
-    ${formatNumber(mythicPoints)} points</div>
-
-    <hr style="border-color:#293548">
-
-    <div><strong>Mithril:</strong>
-    ${formatNumber(mithrilPoints)} points</div>
-
-    <div><strong>Forge Hammers:</strong>
-    ${formatNumber(hammerPoints)} points</div>
+    <div><strong>Archers:</strong>
+    ${formatNumber(archers)} troops ·
+    ${formatNumber(archers * tierInfo.points)} points</div>
 
     <hr style="border-color:#293548">
 
-    <div><strong>Total Speedup Points:</strong>
-    ${formatNumber(totalSpeedupPoints)}</div>
+    <div><strong>Largest Troop Quantity:</strong>
+    ${formatNumber(largestQuantity)}</div>
 
-    <div><strong>Total Hero Shard Points:</strong>
-    ${formatNumber(totalShardPoints)}</div>
+    <div><strong>Base Training Time:</strong>
+    ${formatTime(baseTrainingTime)}</div>
 
-    <div><strong>Total Material Points:</strong>
-    ${formatNumber(totalMaterialPoints)}</div>
-
-    <div><strong>Grand Total:</strong>
-    <span class="highlight">${formatNumber(grandTotal)} KVK points</span></div>
+    <div><strong>Actual Training Time:</strong>
+    <span class="highlight">${formatTime(totalSeconds)}</span></div>
   `;
 
-  document.getElementById("summaryDetails").innerHTML = details;
+  if (totalTroops > 0 && finalCapacity <= 0) {
+
+    details += `
+      <div style="color:#e8b84c">
+        Enter a valid training capacity to calculate batches.
+      </div>
+    `;
+
+  }
+
+  document.getElementById("details").innerHTML = details;
+
 }
 
 // RESET
@@ -691,16 +653,61 @@ function resetCalculator() {
     input.value = 0;
   });
 
+  document.querySelectorAll('input[type="checkbox"]').forEach(input => {
+    input.checked = false;
+  });
+
+  document.getElementById("tier").value = "9";
+
+  applyCapacityToTroopFields();
   calculate();
 }
 
-// UPDATE WHEN ANY INPUT CHANGES
-document.querySelectorAll('input[type="number"]').forEach(input => {
+// AUTOMATIC CAPACITY-BASED TROOP QUANTITIES
+// Changing base capacity or a capacity buff fills all three troop fields
+// with the newly calculated capacity. Manual troop edits remain in place
+// until one of those capacity settings changes again.
+function getFinalCapacity() {
+  const baseCapacity = getNumber("capacity");
+  const enhancement = document.getElementById("enhancement").checked;
+  const noble = document.getElementById("noble").checked;
+
+  const capacityMultiplier = enhancement ? 3 : 1;
+  const capacityBeforeEnhancement = baseCapacity + (noble ? 200 : 0);
+
+  return Math.floor(capacityBeforeEnhancement * capacityMultiplier);
+}
+
+function applyCapacityToTroopFields() {
+  const capacity = getFinalCapacity();
+
+  ["infantry", "cavalry", "archers"].forEach(id => {
+    document.getElementById(id).value = capacity;
+  });
+}
+
+// Capacity settings update all three troop quantities automatically.
+["capacity", "enhancement", "noble"].forEach(id => {
+  const input = document.getElementById(id);
+  input.addEventListener("input", () => {
+    applyCapacityToTroopFields();
+    calculate();
+  });
+  input.addEventListener("change", () => {
+    applyCapacityToTroopFields();
+    calculate();
+  });
+});
+
+// Other inputs only recalculate; manually entered troop quantities are preserved.
+["speed", "kvk", "tier", "infantry", "cavalry", "archers"].forEach(id => {
+  const input = document.getElementById(id);
   input.addEventListener("input", calculate);
   input.addEventListener("change", calculate);
 });
 
-// INITIAL CALCULATION
+// INITIAL VALUES: start each troop type at the current final capacity.
+applyCapacityToTroopFields();
 calculate();
 
 </script>
